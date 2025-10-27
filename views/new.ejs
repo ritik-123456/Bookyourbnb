@@ -1,0 +1,41 @@
+<% layout('/layouts/boilerplate') -%>
+<body>
+    <h3>Create a new Listing</h3>
+    <div class="row">
+        <div class="col-8 offset-2">
+    <form method="POST" action="/listings" novalidate class="row g-3 needs-validation" enctype="multipart/form-data"> <!-- enctype is used for including files in the image field -->
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input name="listing[title]" type="text" placeholder="add a catchy title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="listing[description]" type="text" class="form-control" required></textarea>
+        </div>
+       <div class="mb-3">
+            <label for="image" class="form-label">Upload Listing image</label>
+            <input type="file" name="listing[image]"  class="form-control">    <!-- type file used -->
+       </div>
+       <div class="mb-3 col-4">
+            <label for="price" class="form-label">price</label>
+            <input  type="number"   name="listing[price]" placeholder="e.g 1200" class="form-control" required> 
+            <div class="invalid-feedback">Price should be valid</div>
+       </div>
+       <div class="mb-3 col-4">
+            <label for="country" class="form-label">country</label>
+            <input type="text" name="listing[country]" placeholder="India" class="form-control" required>
+            <div class="invalid-feedback">Country name required</div> 
+       </div>
+       <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" name="listing[location]" placeholder="enter location" class="form-control" required>
+            <div class="invalid-feedback"> Location should be valid</div> 
+       </div>
+       
+       <br><br>
+       <button class="add-btn" style="background-color: rgb(226, 87, 87);">Add</button>
+    </form>
+    </div>
+</div>
+</body>
+</html>
